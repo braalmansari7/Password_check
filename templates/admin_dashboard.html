@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+        }
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding-top: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 14px 20px;
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid #1a252f;
+        }
+        .sidebar a:hover {
+            background: #1a252f;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #e7e7e7;
+        }
+    </style>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll(".section").forEach(sec => sec.style.display = "none");
+            document.getElementById(id).style.display = "block";
+        }
+    </script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="#" onclick="showSection('users')">Manage Users</a>
+    <a href="#" onclick="showSection('database')">Manage Database</a>
+    <a href="#" onclick="showSection('monitor')">Monitor The Tool</a>
+    <a href="#" onclick="showSection('recs')">Manage Recommendations</a>
+    <a href="#" onclick="showSection('reports')">Generate Reports</a>
+    <a href="#" onclick="showSection('updates')">Maintenance & Updates</a>
+</div>
+
+<div class="content">
+
+    <!-- USERS SECTION -->
+    <div class="section" id="users" style="display: block;">
+        <h2>Manage Users</h2>
+        <table>
+            <tr>
+                <th>User</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            <tr>
+                <td>admin</td>
+                <td>Active</td>
+                <td><button>Disable</button></td>
+            </tr>
+            <tr>
+                <td>guest</td>
+                <td>Active</td>
+                <td><button>Disable</button></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- DATABASE SECTION -->
+    <div class="section" id="database" style="display:none;">
+        <h2>Manage Database</h2>
+        <p>This section allows you to clean, backup or update the database.</p>
+        <button>Backup Database</button>
+        <button>Optimize Database</button>
+    </div>
+
+    <!-- MONITOR SECTION -->
+    <div class="section" id="monitor" style="display:none;">
+        <h2>Monitor The Tool</h2>
+        <p>Live Statistics:</p>
+        <ul>
+            <li>Active users: 12</li>
+            <li>Total analyzed passwords: 142</li>
+            <li>Weak passwords found: 67</li>
+            <li>Compromised passwords detected: 21</li>
+        </ul>
+    </div>
+
+    <!-- RECOMMENDATIONS SECTION -->
+    <div class="section" id="recs" style="display:none;">
+        <h2>Manage Recommendations</h2>
+        <ul>
+            <li>Use at least 12 characters</li>
+            <li>Add special characters</li>
+            <li>Don’t reuse old passwords</li>
+        </ul>
+        <button>Add New Recommendation</button>
+    </div>
+
+    <!-- REPORTS SECTION -->
+    <div class="section" id="reports" style="display:none;">
+        <h2>Generate Reports</h2>
+        <p>Monthly Password Analysis Report:</p>
+        <table>
+            <tr>
+                <th>Category</th>
+                <th>Count</th>
+            </tr>
+            <tr>
+                <td>Strong Passwords</td>
+                <td>54</td>
+            </tr>
+            <tr>
+                <td>Weak Passwords</td>
+                <td>67</td>
+            </tr>
+            <tr>
+                <td>Compromised Passwords</td>
+                <td>21</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- UPDATES SECTION -->
+    <div class="section" id="updates" style="display:none;">
+        <h2>Tool Maintenance & Updates</h2>
+        <ul>
+            <li>Last Update: Jan / 2025</li>
+            <li>Status: Running Smoothly</li>
+            <li>Next Scheduled Update: Feb / 2025</li>
+        </ul>
+        <button>Run System Check</button>
+    </div>
+
+</div>
+
+</body>
+</html>

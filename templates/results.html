@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Results</title>
+    <style>
+        body { background: #e7f0ff; font-family: Arial, sans-serif; }
+        .box { width: 600px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 0 8px #999; }
+        .status { font-size: 22px; font-weight: bold; }
+        .weak { color: red; } .compromised { color: #ff7b00; } .strong { color: green; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+        .ok { color: green; font-weight: bold; } .no { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Password Result</h2>
+
+    {% if status == "Weak" %}
+    <p class="status weak">Weak Password ❌</p>
+    {% elif status == "Compromised" %}
+    <p class="status compromised">Compromised ⚠️</p>
+    {% else %}
+    <p class="status strong">Strong Password ✔️</p>
+    {% endif %}
+
+    <p>{{ msg }}</p>
+
+    <h3>Diagnostic details:</h3>
+    <table>
+        <tr><th>Input (raw)</th><td>{{ pwd|e }}</td></tr>
+        <tr><th>Compromised</th><td>{% if compromised %}<span class="no">YES</span>{% else %}<span class="ok">NO</span>{% endif %}</td></tr>
+        <tr><th>Length ≥ 8</th><td>{% if checks.length %}<span class="ok">OK</span>{% else %}<span class="no">NO</span>{% endif %}</td></tr>
+        <tr><th>Has uppercase</th><td>{% if checks.has_upper %}<span class="ok">OK</span>{% else %}<span class="no">NO</span>{% endif %}</td></tr>
+        <tr><th>Has lowercase</th><td>{% if checks.has_lower %}<span class="ok">OK</span>{% else %}<span class="no">NO</span>{% endif %}</td></tr>
+        <tr><th>Has digit</th><td>{% if checks.has_digit %}<span class="ok">OK</span>{% else %}<span class="no">NO</span>{% endif %}</td></tr>
+        <tr><th>Has symbol</th><td>{% if checks.has_symbol %}<span class="ok">OK</span>{% else %}<span class="no">NO</span>{% endif %}</td></tr>
+    </table>
+
+    {% if rec %}
+    <p style="margin-top:12px;"><a href="/recommendations">View Recommendations</a></p>
+    {% endif %}
+
+    <p style="margin-top:12px;"><a href="/user">Back</a></p>
+</div>
+</body>
+</html>
